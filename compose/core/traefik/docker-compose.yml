@@ -1,0 +1,25 @@
+services:
+  traefik:
+    image: traefik:v3.1
+
+    container_name: hl-traefik
+
+    restart: unless-stopped
+
+    command:
+      - --configFile=/etc/traefik/traefik.yml
+
+    ports:
+      - "80:80"
+      - "8080:8080"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ../../../configs/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+
+    networks:
+      - homelab_proxy
+
+networks:
+  homelab_proxy:
+    external: true
