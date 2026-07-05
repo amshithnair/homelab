@@ -1,0 +1,28 @@
+services:
+  app:
+    container_name: hl-app
+    image: image:latest
+
+    restart: unless-stopped
+
+    environment:
+      TZ: Asia/Kolkata
+
+    volumes:
+      - data:/data
+
+    networks:
+      - homelab_backend
+
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  data:
+
+networks:
+  homelab_backend:
+    external: true
