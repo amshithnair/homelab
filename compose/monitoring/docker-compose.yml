@@ -1,0 +1,60 @@
+services:
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: hl-node-exporter
+    restart: unless-stopped
+
+    pid: host
+
+    volumes:
+      - /:/host:ro,rslave
+
+    command:
+      - '--path.rootfs=/host'
+
+    networks:
+      - homelab_monitoring
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: hl-prometheus
+    restart: unless-stopped
+
+    volumes:
+      - ../../configs/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../../data/prometheus:/prometheus
+
+    ports:
+      - "9090:9090"
+
+    networks:
+      - homelab_monitoring
+
+    depends_on:
+      - node-exporter
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: hl-grafana
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ../../data/grafana:/var/lib/grafana
+
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+
+    networks:
+      - homelab_monitoring
+
+    depends_on:
+      - prometheus
+
+networks:
+  homelab_monitoring:
+    external: true
