@@ -1,0 +1,16 @@
+- Platform:
+    - Grafana:
+        href: http://172.29.9.148:3000
+        description: Observability Dashboard
+
+    - Prometheus:
+        href: http://172.29.9.148:9090
+        description: Metrics Collection
+
+    - Traefik:
+        href: http://172.29.9.148:8080/dashboard/
+        description: Gateway
+
+    - CortexOps:
+        href: "#"
+        description: Coming Soon

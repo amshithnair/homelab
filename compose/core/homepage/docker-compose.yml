@@ -1,0 +1,32 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: hl-homepage
+
+    restart: unless-stopped
+
+    ports:
+      - "3001:3000"
+
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: "*"
+
+    volumes:
+      - ../../../configs/homepage:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.homepage.rule=Host(`homepage.local`)"
+
+      - "traefik.http.routers.homepage.entrypoints=web"
+
+      - "traefik.http.services.homepage.loadbalancer.server.port=3000"
+
+    networks:
+      - homelab_proxy
+
+networks:
+  homelab_proxy:
+    external: true

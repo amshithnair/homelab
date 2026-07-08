@@ -1,0 +1,37 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+
+    container_name: hl-uptime-kuma
+
+    restart: unless-stopped
+
+    ports:
+      - "3002:3001"
+
+    volumes:
+      - ../../../data/uptime-kuma:/app/data
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.uptime.rule=Host(`uptime.local`)"
+      - "traefik.http.routers.uptime.entrypoints=web"
+      - "traefik.http.services.uptime.loadbalancer.server.port=3001"
+
+    healthcheck:
+      test: ["CMD", "node", "/app/extra/healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    networks:
+      - homelab_proxy
+
+networks:
+  homelab_proxy:
+    external: true
